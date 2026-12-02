@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Offline mobile flashcard studio with spaced reviews and portable backups.",
-  "scripts": { "test": "node --test core.test.mjs", "check": "node --check app.mjs && node --check storage.mjs && node --check sw.js" },
+  "scripts": { "test": "node --test core.test.mjs offline.test.mjs", "check": "node --check app.mjs && node --check storage.mjs && node --check offline.mjs && node --check sw.js" },
   "license": "MIT"
 }

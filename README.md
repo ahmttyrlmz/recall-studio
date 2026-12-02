@@ -46,6 +46,7 @@ The core tests cover schedule transitions and bounds, ten-minute retries, exact 
 | --- | --- |
 | `core.mjs` | Immutable domain operations, validation, schedules, due queues, statistics, backup format |
 | `storage.mjs` | IndexedDB initialization and atomic read-modify-write transactions |
+| `offline.mjs` | App-scoped service-worker lifecycle and an accessible offline-readiness status, separate from library save status |
 | `app.mjs` | DOM rendering, keyboard interaction, dialogs, review sessions, install handling |
 | `style.css` | Mobile-first responsive UI, focus indicators, reduced-motion handling |
 | `sw.js` | Consistent app-shell version scoped to this directory; removes only this app and scope's old cache names |
@@ -77,7 +78,9 @@ Exports read a fresh committed snapshot from IndexedDB, including changes made b
 
 Import checks the full file before any write. It rejects invalid dates, broken references, duplicate identifiers, unsupported schema versions, and invalid counters. Arbitrary extra fields are dropped. A 10 MB import-file limit prevents accidental oversized input from freezing the browser; regular app usage has no record-count paywall. Storage itself is bounded by the browser's available quota. No cloud synchronization, collaborative editing, push reminders, encryption, or native Android/iOS package is claimed.
 
-The offline cache covers app screens and assets, not outbound GitHub/portfolio links. Installation support and menu wording differ between browsers. New service-worker versions activate when older controlled app tabs close; version the cache whenever shell assets change.
+The offline cache covers app screens and assets, not outbound GitHub/portfolio links. Keep the first online visit open until the separate status reads **Offline ready on this device**. The **Saved on device** label refers to library storage, not offline app setup. A failed installation or unfinished setup is reported without claiming offline availability; a later successful activation updates the status. A waiting update asks you to close all Recall Studio tabs and reopen, preserving the current complete shell until the new one activates. Installation support and menu wording differ between browsers; version the cache whenever shell assets change.
+
+The focused `offline.test.mjs` checks first installation, cache-install failure, unsupported contexts, delayed activation, waiting updates, and rejection of an unrelated broader service-worker scope. It uses lifecycle mocks and does not claim to replace physical-device browser testing.
 
 ## License and provenance
 

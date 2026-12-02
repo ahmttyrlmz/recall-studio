@@ -1,5 +1,6 @@
 import { RATINGS, createDeck, updateDeck, deleteDeck, createCard, updateCard, deleteCard, dueCards, schedule, reviewCard, stats, dayKey, sampleLibrary, parseBackup, exportLibrary, mergeLibrary, replaceLibrary } from './core.mjs';
 import { openStorage } from './storage.mjs';
+import { setupOfflineStatus } from './offline.mjs';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const uid = () => crypto.randomUUID();
@@ -282,6 +283,6 @@ updateConnection();
 try { storage = await openStorage(); library = await storage.read(); libraryLoaded = true; clearStorageError(); }
 catch (error) { showStorageError(error); }
 renderAll(); navigate(location.hash.slice(1) || 'today');
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => { notify('Offline screens could not be saved yet. Reopen online to try again.'); });
-}
+const reportOffline = message => { $('#offline-status').textContent = message; };
+try { setupOfflineStatus({ report: reportOffline }); }
+catch { reportOffline('Offline access is unavailable in this browser. Stay online to reopen the app.'); }
