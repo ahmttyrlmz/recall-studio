@@ -1,0 +1,8 @@
+Recall Studio
+Copyright (c) 2026 Ahmet Yorulmaz.
+
+This is an educational, AI-assisted software project. Its source code is
+provided under the MIT License; retain copyright and permission notices
+when reusing it. No claim is made that every component was independently
+written by the portfolio owner. The schedule is an original simplified
+SM-2-inspired implementation, not an official SuperMemo product.
