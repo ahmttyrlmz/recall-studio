@@ -5,7 +5,7 @@ A little, remembered. A mobile-first flashcard application with real local persi
 **Live app:** https://ahmttyrlmz.github.io/apps/recall/  
 **Portfolio:** https://ahmttyrlmz.github.io/projects.html
 
-**Source repository:** https://github.com/ahmttyrlmz/1 (the app's product name is Recall Studio).
+**Source repository:** https://github.com/ahmttyrlmz/recall-studio
 
 ## What works
 
